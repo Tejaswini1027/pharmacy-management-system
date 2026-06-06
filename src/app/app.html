@@ -1,0 +1,144 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont/tabler-icons.min.css">
+
+<div class="app-container">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-logo"><i class="ti ti-pill"></i></div>
+      <div class="brand-name">MediCare</div>
+    </div>
+
+    <nav class="sidebar-menu">
+      <li class="sidebar-item">
+        <a routerLink="/dashboard" 
+           routerLinkActive="active" 
+           class="sidebar-link">
+          <i class="ti ti-layout-dashboard"></i>
+          <span>{{ 'Dashboard' | translate }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a routerLink="/medicines" 
+           routerLinkActive="active"
+           class="sidebar-link">
+          <i class="ti ti-package"></i>
+          <span>{{ 'Medicines' | translate }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a routerLink="/customers" 
+           routerLinkActive="active"
+           class="sidebar-link">
+          <i class="ti ti-users"></i>
+          <span>{{ 'Customers' | translate }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a routerLink="/suppliers" 
+           routerLinkActive="active"
+           class="sidebar-link">
+          <i class="ti ti-building-factory"></i>
+          <span>{{ 'Suppliers' | translate }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a routerLink="/billing" 
+           routerLinkActive="active"
+           class="sidebar-link">
+          <i class="ti ti-credit-card"></i>
+          <span>{{ 'Billing' | translate }}</span>
+        </a>
+      </li>
+      <li class="sidebar-item">
+        <a routerLink="/reports" 
+           routerLinkActive="active"
+           class="sidebar-link">
+          <i class="ti ti-chart-line"></i>
+          <span>{{ 'Reports' | translate }}</span>
+        </a>
+      </li>
+    </nav>
+
+    <div class="sidebar-footer">
+      <!-- Settings dropdown wrapper -->
+      <div class="dropdown-wrapper">
+        <button type="button" (click)="toggleSettings(); $event.stopPropagation()" class="settings-btn">
+          <i class="ti ti-settings"></i>
+          <span>{{ 'Settings' | translate }}</span>
+        </button>
+        <div class="dropdown-menu settings-dropdown" *ngIf="showSettings" (click)="$event.stopPropagation()">
+          <div class="dropdown-header">{{ 'Quick Settings' | translate }}</div>
+          <div class="dropdown-item" (click)="changeTheme()">
+            <i class="ti ti-palette"></i>
+            {{ 'Theme Mode' | translate }}: {{ (settingsService.darkMode() ? 'Dark Mode' : 'Light Mode') | translate }}
+          </div>
+          <div class="dropdown-item" (click)="toggleNotificationPref()">
+            <i [class]="settingsService.notificationsEnabled() ? 'ti ti-bell' : 'ti ti-bell-off'"></i>
+            {{ 'Notifications' | translate }}: {{ (settingsService.notificationsEnabled() ? 'On' : 'Off') | translate }}
+          </div>
+          <div class="dropdown-item" (click)="changePassword()">
+            <i class="ti ti-lock"></i>
+            {{ 'Security' | translate }}
+          </div>
+          <div class="dropdown-footer" (click)="viewMoreSettings()">{{ 'Configure Settings' | translate }}</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <header class="app-header">
+      <div class="app-title">
+        <div class="app-title-icon"><i class="ti ti-building-hospital"></i></div>
+        <span>{{ 'Pharmacy System' | translate }}</span>
+      </div>
+      <div class="header-actions">
+        <!-- Notifications dropdown wrapper -->
+        <div class="dropdown-wrapper" *ngIf="settingsService.notificationsEnabled()">
+          <button type="button" 
+                  (click)="toggleNotifications(); $event.stopPropagation()" 
+                  class="header-btn">
+            <i class="ti ti-bell"></i>
+            <span>{{ 'Notifications' | translate }}</span>
+          </button>
+          <div class="dropdown-menu" *ngIf="showNotifications" (click)="$event.stopPropagation()">
+            <div class="dropdown-header">{{ 'Recent Alerts' | translate }}</div>
+            <div class="dropdown-item"><i class="ti ti-circle-check" style="color: var(--success)"></i> Amoxicillin updated</div>
+            <div class="dropdown-item"><i class="ti ti-alert-triangle" style="color: var(--warning)"></i> Vitamin D3 low stock</div>
+            <div class="dropdown-item"><i class="ti ti-clock" style="color: var(--danger)"></i> Expiring medicines</div>
+            <div class="dropdown-footer" (click)="viewAllNotifications()">{{ 'View All' | translate }}</div>
+          </div>
+        </div>
+
+        <!-- Profile dropdown wrapper -->
+        <div class="dropdown-wrapper">
+          <button type="button" (click)="toggleProfile(); $event.stopPropagation()" class="header-btn">
+            <i class="ti ti-user-circle"></i>
+            <span>{{ settingsService.userProfile().name }}</span>
+          </button>
+          <div class="dropdown-menu" *ngIf="showProfile" (click)="$event.stopPropagation()">
+            <div class="dropdown-header">{{ 'User Profile' | translate }}</div>
+            <div class="dropdown-item">
+              <i class="ti ti-user"></i>
+              {{ settingsService.userProfile().name }}
+            </div>
+            <div class="dropdown-item">
+              <i class="ti ti-mail"></i>
+              {{ settingsService.userProfile().email }}
+            </div>
+            <hr style="margin: 0.5rem 0; border: none; border-top: 1px solid var(--border);">
+            <div class="dropdown-item" (click)="logout()" style="color: var(--danger);">
+              <i class="ti ti-logout"></i>
+              {{ 'Logout' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="app-body">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

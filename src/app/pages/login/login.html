@@ -1,0 +1,89 @@
+<div class="login-wrapper">
+  <div class="login-card-v2">
+    <div class="login-decoration">
+      <div class="glow-orb"></div>
+    </div>
+    
+    <div class="login-content">
+      <div class="login-brand">
+        <div class="logo-circle">
+          <i class="ti ti-building-hospital"></i>
+        </div>
+        <h1>MediCare</h1>
+        <p>{{ 'Pharmacy Operations System' | translate }}</p>
+      </div>
+
+      <form (ngSubmit)="login()" class="login-form-v2">
+        <div *ngIf="loginError" class="auth-error">
+          <i class="ti ti-alert-circle"></i>
+          {{ loginError | translate }}
+        </div>
+
+        <div class="input-group-v2">
+          <label>{{ 'Full Name' | translate }}</label>
+          <div class="input-with-icon">
+            <i class="ti ti-user"></i>
+            <input
+              type="text"
+              [(ngModel)]="fullName"
+              name="fullName"
+              placeholder="{{ 'Enter your full name' | translate }}"
+              required>
+          </div>
+        </div>
+
+        <div class="input-group-v2">
+          <label>{{ 'Professional Email' | translate }}</label>
+          <div class="input-with-icon">
+            <i class="ti ti-mail"></i>
+            <input
+              type="email"
+              [(ngModel)]="email"
+              name="email"
+              placeholder="admin@medicare.com"
+              required>
+          </div>
+        </div>
+
+        <div class="input-group-v2">
+          <label>{{ 'Secure Password' | translate }}</label>
+          <div class="input-with-icon">
+            <i class="ti ti-lock"></i>
+            <input
+              type="password"
+              [(ngModel)]="password"
+              name="password"
+              placeholder="••••••••"
+              required>
+          </div>
+        </div>
+
+        <div class="auth-options">
+          <label class="checkbox-container">
+            <input type="checkbox" [(ngModel)]="rememberMe" name="rememberMe">
+            <span class="checkmark"></span>
+            {{ 'Maintain session' | translate }}
+          </label>
+          <a href="#" class="forgot-link">{{ 'Recover credentials' | translate }}</a>
+        </div>
+
+        <button type="submit" class="auth-submit">
+          <span>{{ 'Sign In to System' | translate }}</span>
+          <i class="ti ti-arrow-right"></i>
+        </button>
+      </form>
+
+      <div class="demo-badge">
+        <div class="badge-header"><i class="ti ti-info-circle"></i> {{ 'Demo Credentials' | translate }}</div>
+        <div class="badge-content">
+          <span>{{ 'Email' | translate }}: <strong>admin@medicare.com</strong></span>
+          <span>{{ 'Pass' | translate }}: <strong>password123</strong></span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <footer class="login-legal">
+    &copy; 2024 MediCare Management. All rights reserved.
+  </footer>
+</div>

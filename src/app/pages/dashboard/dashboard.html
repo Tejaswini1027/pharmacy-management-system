@@ -1,0 +1,155 @@
+<div class="dashboard-page">
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="header-left">
+      <h1>{{ 'Dashboard Overview' | translate }}</h1>
+      <p class="subtitle">{{ 'Quick insights into your pharmacy operations' | translate }}</p>
+    </div>
+    <div class="header-right">
+      <div class="date-chip">
+        <i class="ti ti-calendar-event"></i>
+        {{ currentDate | date:'fullDate' }}
+      </div>
+    </div>
+  </header>
+
+  <!-- KPI Grid -->
+  <div class="stats-grid" *ngIf="stats">
+    <div class="stat-card primary">
+      <div class="stat-icon">
+        <i class="ti ti-pill"></i>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">{{ 'Total Medicines' | translate }}</span>
+        <h3 class="stat-value">{{ stats.totalMedicines }}</h3>
+        <span class="stat-trend positive">
+          <i class="ti ti-trending-up"></i> +4 {{ 'this month' | translate }}
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card success">
+      <div class="stat-icon">
+        <i class="ti ti-currency-rupee"></i>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">{{ 'Today\'s Sales' | translate }}</span>
+        <h3 class="stat-value">₹{{ (stats.totalSales | number:'1.0-0') }}</h3>
+        <span class="stat-trend positive">
+          <i class="ti ti-trending-up"></i> 12% {{ 'vs yesterday' | translate }}
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card warning">
+      <div class="stat-icon">
+        <i class="ti ti-package-off"></i>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">{{ 'Low Stock Items' | translate }}</span>
+        <h3 class="stat-value">{{ stats.lowStockCount }}</h3>
+        <span class="stat-trend negative">
+          <i class="ti ti-alert-triangle"></i> {{ 'Needs attention' | translate }}
+        </span>
+      </div>
+    </div>
+
+    <div class="stat-card danger">
+      <div class="stat-icon">
+        <i class="ti ti-clock-exclamation"></i>
+      </div>
+      <div class="stat-info">
+        <span class="stat-label">{{ 'Expiring Soon' | translate }}</span>
+        <h3 class="stat-value">{{ stats.expiringCount }}</h3>
+        <span class="stat-trend negative">
+          <i class="ti ti-urgent"></i> {{ 'Check inventory' | translate }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Grid -->
+  <div class="content-grid">
+    <!-- Quick Actions -->
+    <div class="card action-card">
+      <div class="card-header">
+        <h3><i class="ti ti-bolt"></i> {{ 'Quick Actions' | translate }}</h3>
+      </div>
+      <div class="action-grid">
+        <button class="action-btn" (click)="navigateToBilling()">
+          <i class="ti ti-file-invoice"></i>
+          <span>{{ 'New Billing' | translate }}</span>
+        </button>
+        <button class="action-btn" (click)="navigateToMedicines()">
+          <i class="ti ti-medical-cross"></i>
+          <span>{{ 'Add Medicine' | translate }}</span>
+        </button>
+        <button class="action-btn secondary" (click)="navigateToCustomers()">
+          <i class="ti ti-user-plus"></i>
+          <span>{{ 'New Patient' | translate }}</span>
+        </button>
+        <button class="action-btn secondary" (click)="navigateToReports()">
+          <i class="ti ti-file-description"></i>
+          <span>{{ 'Reports' | translate }}</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Inventory Alerts -->
+    <div class="card alerts-card">
+      <div class="card-header flex-between">
+        <h3><i class="ti ti-bell-ringing"></i> {{ 'Inventory Alerts' | translate }}</h3>
+        <button class="text-btn">{{ 'View All' | translate }}</button>
+      </div>
+      <div class="alerts-list">
+        <div class="alert-item warning" *ngFor="let med of lowStockMedicines | slice:0:3">
+          <div class="alert-marker"></div>
+          <div class="alert-content">
+            <span class="med-name">{{ med.name }}</span>
+            <span class="med-info">{{ 'Critical stock' | translate }}: {{ med.stock }} {{ 'left' | translate }}</span>
+          </div>
+          <button class="mini-btn">{{ 'Order' | translate }}</button>
+        </div>
+        
+        <div class="alert-item danger" *ngFor="let med of expiringMedicines | slice:0:2">
+          <div class="alert-marker"></div>
+          <div class="alert-content">
+            <span class="med-name">{{ med.name }}</span>
+            <span class="med-info">{{ 'Expires on' | translate }} {{ med.expiryDate }}</span>
+          </div>
+          <i class="ti ti-alert-circle"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity Table -->
+  <div class="card table-card mt-6">
+    <div class="card-header flex-between">
+      <h3><i class="ti ti-history"></i> {{ 'Recent Transactions' | translate }}</h3>
+      <button class="btn-outline">{{ 'Download PDF' | translate }}</button>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>{{ 'Transaction ID' | translate }}</th>
+            <th>{{ 'Items' | translate }}</th>
+            <th>{{ 'Amount' | translate }}</th>
+            <th>{{ 'Status' | translate }}</th>
+            <th>{{ 'Date' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let order of recentOrders">
+            <td><span class="tx-id">#{{ order.id }}</span></td>
+            <td>{{ order.quantity }} {{ 'units' | translate }}</td>
+            <td class="amount">₹{{ order.totalPrice | number:'1.2-2' }}</td>
+            <td><span class="status-badge success">{{ 'Completed' | translate }}</span></td>
+            <td class="date">{{ order.orderDate }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

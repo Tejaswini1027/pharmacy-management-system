@@ -1,0 +1,134 @@
+<div class="medicines-page">
+  <header class="page-header">
+     <div class="header-left">
+       <h1>{{ 'Point of Sale' | translate }}</h1>
+       <p class="subtitle">{{ 'Generate invoices and manage sales transactions' | translate }}</p>
+     </div>
+     <div class="header-right">
+       <div class="date-chip">
+         <i class="ti ti-receipt"></i>
+         {{ 'Invoice' | translate }} #{{ 1000 + (recentOrders.length) }}
+       </div>
+     </div>
+  </header>
+
+  <div class="billing-grid">
+     <!-- Left Column: Form -->
+     <div class="billing-forms">
+       <div class="card form-card">
+         <div class="card-header">
+           <h3><i class="ti ti-user"></i> {{ 'Customer Information' | translate }}</h3>
+         </div>
+         <div class="form-grid">
+           <div class="form-group">
+             <label>{{ 'Customer Name' | translate }}</label>
+             <input type="text" [(ngModel)]="customerName" placeholder="e.g. John Doe">
+           </div>
+           <div class="form-group">
+             <label>{{ 'Mobile Number' | translate }}</label>
+             <input type="tel" [(ngModel)]="customerPhone" placeholder="+91 00000 00000">
+           </div>
+         </div>
+         <div class="form-footer" style="margin-top: 1rem; border-top: none; padding-top: 0;">
+           <button type="button" class="btn btn-outline" style="padding: 0.4rem 0.8rem; font-size: 0.8rem;" (click)="customerName = ''; customerPhone = ''; customerAttached = false">
+             {{ 'Clear' | translate }}
+           </button>
+           <button type="button" class="btn btn-secondary" style="padding: 0.4rem 1rem; font-size: 0.8rem;" (click)="saveCustomerInfo()">
+             <i class="ti ti-user-check"></i> {{ 'Attach to Bill' | translate }}
+           </button>
+         </div>
+       </div>
+
+       <div class="card form-card mt-6">
+         <div class="card-header">
+           <h3><i class="ti ti-barcode"></i> {{ 'Add Items to Invoice' | translate }}</h3>
+         </div>
+         <div class="form-grid">
+           <div class="form-group col-span-2">
+             <label>{{ 'Select Medicine' | translate }}</label>
+             <input type="text" [(ngModel)]="medicineName" placeholder="Search medicine name...">
+           </div>
+           <div class="form-group">
+             <label>{{ 'Quantity' | translate }}</label>
+             <input type="number" [(ngModel)]="quantity" placeholder="0">
+           </div>
+           <div class="form-group">
+             <label>{{ 'Unit Price (₹)' | translate }}</label>
+             <input type="number" [(ngModel)]="price" placeholder="0.00">
+           </div>
+         </div>
+         <div class="form-footer">
+           <button type="button" class="btn btn-secondary" (click)="addItem()">
+             <i class="ti ti-plus"></i> {{ 'Add to Cart' | translate }}
+           </button>
+         </div>
+       </div>
+     </div>
+
+     <!-- Right Column: Cart & Summary -->
+     <div class="billing-cart">
+       <div class="card cart-card">
+         <div class="card-header flex-between">
+           <h3><i class="ti ti-shopping-cart"></i> {{ 'Current Invoice' | translate }}</h3>
+           <span class="item-count">{{ billItems.length }} {{ 'Items' | translate }}</span>
+         </div>
+
+         <!-- ✅ Customer info shown after attach -->
+         <div *ngIf="customerAttached" style="
+           background: #f0fff4;
+           border: 1px solid #27ae60;
+           border-radius: 8px;
+           padding: 10px 14px;
+           margin: 10px 16px;
+           display: flex;
+           align-items: center;
+           gap: 10px;
+         ">
+           <i class="ti ti-user-check" style="color: #27ae60; font-size: 18px;"></i>
+           <div>
+             <div style="font-weight: 600; font-size: 14px; color: #1a7a42;">{{ customerName }}</div>
+             <div style="font-size: 12px; color: #555;">📞 {{ customerPhone }}</div>
+           </div>
+           <span style="margin-left: auto; background: #27ae60; color: white; font-size: 11px; padding: 2px 8px; border-radius: 999px;">Attached</span>
+         </div>
+
+         <div class="cart-items-list">
+           <div *ngIf="billItems.length === 0" class="empty-cart">
+             <i class="ti ti-shopping-cart-x"></i>
+             <p>{{ 'Your cart is empty' | translate }}</p>
+           </div>
+
+           <div class="cart-item" *ngFor="let item of billItems; let i = index">
+             <div class="item-info">
+               <span class="item-name">{{ item.medicineName }}</span>
+               <span class="item-meta">{{ item.quantity }} {{ 'units' | translate }} x ₹{{ item.price }}</span>
+             </div>
+             <div class="item-price">
+               <span>₹{{ item.total | number:'1.2-2' }}</span>
+               <button class="remove-btn" (click)="removeItem(i)"><i class="ti ti-trash"></i></button>
+             </div>
+           </div>
+         </div>
+
+         <div class="invoice-summary" *ngIf="billItems.length > 0">
+           <div class="summary-line">
+             <span>{{ 'Subtotal' | translate }}</span>
+             <span>₹{{ getTotalAmount() | number:'1.2-2' }}</span>
+           </div>
+           <div class="summary-line">
+             <span>{{ 'Tax (GST 5%)' | translate }}</span>
+             <span>₹{{ (getTotalAmount() * 0.05) | number:'1.2-2' }}</span>
+           </div>
+           <div class="summary-line grand-total">
+             <span>{{ 'Grand Total' | translate }}</span>
+             <span>₹{{ (getTotalAmount() * 1.05) | number:'1.2-2' }}</span>
+           </div>
+           
+           <button class="btn btn-primary generate-btn" (click)="generateBill()">
+             <i class="ti ti-printer"></i> {{ 'Generate & Print Invoice' | translate }}
+           </button>
+         </div>
+       </div>
+     </div>
+  </div>
+</div>

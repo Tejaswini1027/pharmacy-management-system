@@ -1,0 +1,55 @@
+<div class="page-container notifications-page">
+  <header class="page-header">
+     <div class="header-left">
+       <h1>{{ 'Notifications' | translate }}</h1>
+       <p class="subtitle" *ngIf="unreadCount > 0">{{ 'You have' | translate }} {{ unreadCount }} {{ 'unread alerts' | translate }}</p>
+       <p class="subtitle" *ngIf="unreadCount === 0">{{ 'Your inbox is up to date' | translate }}</p>
+     </div>
+     <div class="header-right" *ngIf="unreadCount > 0">
+       <button class="btn btn-ghost" (click)="markAllRead()">
+         <i class="ti ti-checks"></i> {{ 'Mark all as read' | translate }}
+       </button>
+     </div>
+  </header>
+
+  <div class="notifications-list" *ngIf="settingsService.notificationsEnabled()">
+     <div *ngIf="notifications.length === 0" class="empty-state">
+       <div class="empty-icon"><i class="ti ti-bell-off"></i></div>
+       <h3>{{ 'No notifications' | translate }}</h3>
+       <p>{{ 'We\'ll notify you when there are important inventory updates.' | translate }}</p>
+     </div>
+
+     <div
+       *ngFor="let n of notifications"
+       class="notif-card"
+       [class.unread]="!n.read"
+       (click)="markAsRead(n)"
+     >
+       <div class="notif-indicator" [class]="n.type"></div>
+       <div class="notif-icon-box" [class]="n.type">
+         <i [class]="'ti ' + iconFor(n.type)"></i>
+       </div>
+       <div class="notif-body">
+         <div class="notif-title-row">
+           <span class="notif-title">{{ n.title | translate }}</span>
+           <span class="notif-time">{{ n.time | translate }}</span>
+         </div>
+         <div class="notif-message">{{ n.message | translate }}</div>
+       </div>
+       <div class="notif-actions">
+         <button class="action-btn" (click)="delete(n.id); $event.stopPropagation()" title="Dismiss">
+           <i class="ti ti-x"></i>
+         </button>
+       </div>
+     </div>
+  </div>
+
+  <div class="card empty-state disabled-state" *ngIf="!settingsService.notificationsEnabled()">
+     <div class="empty-icon"><i class="ti ti-bell-off"></i></div>
+     <h3>{{ 'Notifications Disabled' | translate }}</h3>
+     <p>{{ 'Enable system alerts in settings to stay updated with inventory and sales.' | translate }}</p>
+     <button class="btn btn-primary" routerLink="/settings">
+       <i class="ti ti-settings"></i> {{ 'Configure Settings' | translate }}
+     </button>
+  </div>
+</div>

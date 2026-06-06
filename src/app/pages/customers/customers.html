@@ -1,0 +1,92 @@
+<div class="page-container customers-page">
+  <header class="page-header">
+     <div class="header-left">
+       <h1>{{ 'Patient Records' | translate }}</h1>
+       <p class="subtitle">{{ 'Manage customer information and medical history' | translate }}</p>
+     </div>
+     <div class="header-right">
+       <button class="btn btn-primary" (click)="showForm = !showForm">
+         <i [class]="showForm ? 'ti ti-x' : 'ti ti-user-plus'"></i>
+         {{ (showForm ? 'Cancel' : 'Register Patient') | translate }}
+       </button>
+     </div>
+  </header>
+
+  <!-- Registration Form -->
+  <div class="card form-card" *ngIf="showForm">
+     <div class="card-header">
+       <h3><i class="ti ti-user-edit"></i> {{ (editId ? 'Modify Patient Info' : 'New Patient Registration') | translate }}</h3>
+     </div>
+     <form (ngSubmit)="addCustomer()">
+       <div class="form-grid">
+         <div class="form-group">
+           <label>{{ 'Full Name' | translate }} <span class="required">*</span></label>
+           <input type="text" [(ngModel)]="customerName" name="customerName" placeholder="e.g. Rahul Sharma" required>
+         </div>
+         <div class="form-group">
+           <label>{{ 'Email ID' | translate }} <span class="required">*</span></label>
+           <input type="email" [(ngModel)]="email" name="email" placeholder="rahul@example.com" required>
+         </div>
+         <div class="form-group">
+           <label>{{ 'Contact Number' | translate }} <span class="required">*</span></label>
+           <input type="tel" [(ngModel)]="phone" name="phone" placeholder="+91 98765 43210" required>
+         </div>
+         <div class="form-group">
+           <label>{{ 'Residential Address' | translate }}</label>
+           <input type="text" [(ngModel)]="address" name="address" placeholder="Apt, Street, City">
+         </div>
+       </div>
+       <div class="form-footer">
+         <button type="button" class="btn btn-outline" (click)="cancelEdit()">{{ 'Discard' | translate }}</button>
+         <button type="submit" class="btn btn-primary">
+           <i class="ti ti-device-floppy"></i> {{ 'Save Record' | translate }}
+         </button>
+       </div>
+     </form>
+  </div>
+
+  <!-- Patients List -->
+  <div class="card table-card">
+     <div class="table-container">
+       <table *ngIf="customers.length > 0; else noCustomers">
+         <thead>
+           <tr>
+             <th>{{ 'Patient Name' | translate }}</th>
+             <th>{{ 'Email' | translate }}</th>
+             <th>{{ 'Phone' | translate }}</th>
+             <th>{{ 'Address' | translate }}</th>
+             <th class="text-right">{{ 'Actions' | translate }}</th>
+           </tr>
+         </thead>
+         <tbody>
+           <tr *ngFor="let customer of customers">
+             <td>
+               <div class="patient-cell">
+                 <div class="avatar-sm">
+                   <i class="ti ti-user"></i>
+                 </div>
+                 <div class="med-name-primary">{{ customer.name }}</div>
+               </div>
+             </td>
+             <td>{{ customer.email }}</td>
+             <td><span class="batch-code">{{ customer.phone }}</span></td>
+             <td class="text-muted">{{ customer.address }}</td>
+             <td>
+               <div class="action-cell">
+                 <button class="action-icon edit" (click)="editCustomer(customer)" title="Edit"><i class="ti ti-pencil"></i></button>
+                 <button class="action-icon delete" (click)="deleteCustomer(customer.id)" title="Delete"><i class="ti ti-trash"></i></button>
+               </div>
+             </td>
+           </tr>
+         </tbody>
+       </table>
+       <ng-template #noCustomers>
+         <div class="empty-state">
+           <div class="empty-icon"><i class="ti ti-users"></i></div>
+           <h3>{{ 'No patients found' | translate }}</h3>
+           <p>{{ 'Start by registering your first patient record.' | translate }}</p>
+         </div>
+       </ng-template>
+     </div>
+  </div>
+</div>

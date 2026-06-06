@@ -1,0 +1,162 @@
+<div class="page-container settings-page">
+    <div class="settings-card card">
+        <header class="settings-header">
+            <h1>{{ 'System Settings' | translate }}</h1>
+            <p class="subtitle">{{ 'Personalize your pharmacy management experience' | translate }}</p>
+        </header>
+
+        <section class="settings-section">
+            <div class="section-title">
+                <i class="ti ti-palette"></i>
+                <h3>{{ 'Appearance' | translate }}</h3>
+            </div>
+            <div class="setting-item">
+                <div class="setting-info">
+                    <span class="setting-name">{{ 'Theme Mode' | translate }}</span>
+                    <p class="setting-desc">{{ 'Switch between light and dark clinical interface' | translate }}</p>
+                </div>
+                <button class="theme-toggle" (click)="toggleTheme()">
+                    <i [class]="settingsService.darkMode() ? 'ti ti-moon' : 'ti ti-sun'"></i>
+                    {{ (settingsService.darkMode() ? 'Dark Mode' : 'Light Mode') | translate }}
+                </button>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-title">
+                <i class="ti ti-bell"></i>
+                <h3>{{ 'Notifications' | translate }}</h3>
+            </div>
+            <div class="setting-item">
+                <div class="setting-info">
+                    <span class="setting-name">{{ 'Inventory Alerts' | translate }}</span>
+                    <p class="setting-desc">{{ 'Receive notifications for low stock and expiring items' | translate }}</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" [checked]="settingsService.notificationsEnabled()" (change)="toggleNotifications()">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-title">
+                <i class="ti ti-world"></i>
+                <h3>{{ 'Regional Settings' | translate }}</h3>
+            </div>
+            <div class="setting-item">
+                <div class="setting-info">
+                    <span class="setting-name">{{ 'System Language' | translate }}</span>
+                    <p class="setting-desc">{{ 'Choose your preferred language for the interface' | translate }}</p>
+                </div>
+                <select [value]="settingsService.language()" (change)="onLanguageChange($event)" class="settings-select">
+                    <option value="en">English</option>
+                    <option value="hi">हिंदी - Hindi</option>
+                    <option value="kn">ಕನ್ನಡ - Kannada</option>
+                    <option value="ta">தமிழ் - Tamil</option>
+                    <option value="te">తెలుగు - Telugu</option>
+                    <option value="ml">മലയാളം - Malayalam</option>
+                    <option value="mr">मराठी - Marathi</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-title">
+                <i class="ti ti-user-circle"></i>
+                <h3>{{ 'User Profile' | translate }}</h3>
+            </div>
+            <div class="setting-item no-border">
+                <div class="setting-info">
+                    <span class="setting-name">{{ settingsService.userProfile().name }}</span>
+                    <p class="setting-desc">{{ settingsService.userProfile().email }} — {{ settingsService.userProfile().role | translate }}</p>
+                </div>
+                <button class="btn btn-outline" (click)="showProfileForm = !showProfileForm">
+                    <i [class]="showProfileForm ? 'ti ti-x' : 'ti ti-edit'"></i>
+                    {{ (showProfileForm ? 'Cancel' : 'Edit Profile') | translate }}
+                </button>
+            </div>
+
+            <div class="password-form-box" *ngIf="showProfileForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>{{ 'Full Name' | translate }}</label>
+                        <input type="text" placeholder="e.g. John Doe" [(ngModel)]="profileName">
+                    </div>
+                    <div class="form-group">
+                        <label>{{ 'Email Address' | translate }}</label>
+                        <input type="email" placeholder="john@example.com" [(ngModel)]="profileEmail">
+                    </div>
+                </div>
+                <div class="form-footer">
+                    <button class="btn btn-primary" [disabled]="isProcessing" (click)="updateProfile()">
+                        <i class="ti ti-device-floppy"></i>
+                        {{ (isProcessing ? 'Saving...' : 'Save Profile') | translate }}
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-title">
+                <i class="ti ti-shield-lock"></i>
+                <h3>{{ 'Security' | translate }}</h3>
+            </div>
+            <div class="setting-item no-border">
+                <div class="setting-info">
+                    <span class="setting-name">{{ 'Password Management' | translate }}</span>
+                    <p class="setting-desc">{{ 'Keep your account secure with a strong password' | translate }}</p>
+                </div>
+                <button class="btn btn-outline" (click)="showPasswordForm = !showPasswordForm">
+                    <i [class]="showPasswordForm ? 'ti ti-x' : 'ti ti-lock-password'"></i>
+                    {{ (showPasswordForm ? 'Cancel' : 'Update Password') | translate }}
+                </button>
+            </div>
+
+            <div class="password-form-box" *ngIf="showPasswordForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>{{ 'Current Password' | translate }}</label>
+                        <input type="password" placeholder="••••••••" [(ngModel)]="currentPassword">
+                    </div>
+                    <div class="form-group">
+                        <label>{{ 'New Password' | translate }}</label>
+                        <input type="password" placeholder="Enter new password" [(ngModel)]="newPassword">
+                    </div>
+                    <div class="form-group">
+                        <label>{{ 'Confirm Password' | translate }}</label>
+                        <input type="password" placeholder="Confirm new password" [(ngModel)]="confirmPassword">
+                    </div>
+                </div>
+                <div class="form-footer">
+                    <button class="btn btn-primary" [disabled]="isProcessing" (click)="changePassword()">
+                        <i class="ti ti-circle-check"></i>
+                        {{ (isProcessing ? 'Updating...' : 'Update Password') | translate }}
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="settings-section">
+            <div class="section-title">
+                <i class="ti ti-database-export"></i>
+                <h3>{{ 'Maintenance' | translate }}</h3>
+            </div>
+            <div class="setting-item no-border">
+                <div class="setting-info">
+                    <span class="setting-name">{{ 'Database Backup' | translate }}</span>
+                    <p class="setting-desc">{{ 'Export system data to a secure backup file' | translate }}</p>
+                </div>
+                <button class="btn btn-primary secondary-btn" [disabled]="isProcessing" (click)="onBackup()">
+                    <i class="ti ti-cloud-upload"></i>
+                    {{ (isProcessing ? 'Processing...' : 'Run Backup Now') | translate }}
+                </button>
+            </div>
+        </section>
+
+        <div class="message-banner" [class.error]="isError" *ngIf="message">
+            <i [class]="isError ? 'ti ti-alert-circle' : 'ti ti-circle-check'"></i>
+            {{ message | translate }}
+        </div>
+    </div>
+</div>

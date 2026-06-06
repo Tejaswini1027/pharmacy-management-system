@@ -1,0 +1,158 @@
+<div class="medicines-page">
+  <!-- Page Header -->
+  <header class="page-header">
+    <div class="header-left">
+      <h1>{{ 'Inventory Management' | translate }}</h1>
+      <p class="subtitle">{{ 'Monitor and update your medicine stock' | translate }}</p>
+    </div>
+    <div class="header-right">
+      <button class="btn btn-primary" (click)="showForm = !showForm">
+        <i [class]="showForm ? 'ti ti-x' : 'ti ti-plus'"></i>
+        {{ (showForm ? 'Cancel' : 'Add New Medicine') | translate }}
+      </button>
+    </div>
+  </header>
+
+  <!-- Stats Grid -->
+  <div class="medicines-stats">
+    <div class="m-stat-card">
+      <div class="m-stat-label">{{ 'Total Items' | translate }}</div>
+      <div class="m-stat-value">{{ getTotalMedicines() }}</div>
+    </div>
+    <div class="m-stat-card">
+      <div class="m-stat-label">{{ 'Total Units' | translate }}</div>
+      <div class="m-stat-value">{{ getTotalStock() }}</div>
+    </div>
+    <div class="m-stat-card warning">
+      <div class="m-stat-label">{{ 'Low Stock' | translate }}</div>
+      <div class="m-stat-value">{{ getLowStockCount() }}</div>
+    </div>
+    <div class="m-stat-card danger">
+      <div class="m-stat-label">{{ 'Expired' | translate }}</div>
+      <div class="m-stat-value">{{ getExpiredCount() }}</div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Form Card -->
+  <div class="card form-card" *ngIf="showForm">
+    <div class="card-header">
+      <h3><i class="ti ti-edit"></i> {{ (editId ? 'Edit Medicine Details' : 'Register New Medicine') | translate }}</h3>
+    </div>
+    <form (ngSubmit)="editId ? updateMedicine() : addMedicine()" class="medicine-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>{{ 'Medicine Name' | translate }} <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="medicineName" name="name" placeholder="e.g. Paracetamol" required>
+        </div>
+        <div class="form-group">
+          <label>{{ 'Manufacturer' | translate }} <span class="required">*</span></label>
+          <input type="text" [(ngModel)]="company" name="company" placeholder="e.g. Cipla Ltd." required>
+        </div>
+        <div class="form-group">
+          <label>{{ 'Dosage / Strength' | translate }}</label>
+          <input type="text" [(ngModel)]="dosage" name="dosage" placeholder="e.g. 500mg">
+        </div>
+        <div class="form-group">
+          <label>{{ 'Batch No.' | translate }}</label>
+          <input type="text" [(ngModel)]="batch" name="batch" placeholder="B-2024-X">
+        </div>
+        <div class="form-group">
+          <label>{{ 'Unit Price (₹)' | translate }} <span class="required">*</span></label>
+          <input type="number" [(ngModel)]="price" name="price" placeholder="0.00" required>
+        </div>
+        <div class="form-group">
+          <label>{{ 'Initial Stock' | translate }} <span class="required">*</span></label>
+          <input type="number" [(ngModel)]="stock" name="stock" placeholder="0" required>
+        </div>
+        <div class="form-group">
+          <label>{{ 'Expiry Date' | translate }} <span class="required">*</span></label>
+          <input type="date" [(ngModel)]="expiryDate" name="expiryDate" required>
+        </div>
+      </div>
+      <div class="form-footer">
+        <button type="button" class="btn btn-ghost" (click)="cancelEdit()">{{ 'Discard Changes' | translate }}</button>
+        <button type="submit" class="btn btn-primary">
+          <i class="ti ti-device-floppy"></i>
+          {{ (editId ? 'Update Record' : 'Save Medicine') | translate }}
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Table Section -->
+  <div class="card table-card">
+    <div class="table-header">
+      <div class="search-box">
+        <i class="ti ti-search"></i>
+        <input type="text" [(ngModel)]="filterText" placeholder="{{ 'Search by name, company, or batch...' | translate }}">
+      </div>
+      <div class="filter-actions">
+        <select [(ngModel)]="sortBy" class="sort-select">
+          <option value="name">{{ 'Sort by: Name' | translate }}</option>
+          <option value="stock">{{ 'Sort by: Stock' | translate }}</option>
+          <option value="price">{{ 'Sort by: Price' | translate }}</option>
+          <option value="expiry">{{ 'Sort by: Expiry' | translate }}</option>
+        </select>
+        <button class="icon-btn" title="Export Data"><i class="ti ti-download"></i></button>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table *ngIf="getFilteredMedicines().length > 0; else noMedicines">
+        <thead>
+          <tr>
+            <th>{{ 'Product Name' | translate }}</th>
+            <th>{{ 'Manufacturer' | translate }}</th>
+            <th>{{ 'Batch' | translate }}</th>
+            <th>{{ 'Price' | translate }}</th>
+            <th>{{ 'Stock' | translate }}</th>
+            <th>{{ 'Expiry' | translate }}</th>
+            <th>{{ 'Status' | translate }}</th>
+            <th class="text-right">{{ 'Actions' | translate }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let medicine of getFilteredMedicines()">
+            <td>
+              <div class="med-identity">
+                <span class="med-name-primary">{{ medicine.name }}</span>
+                <span class="med-dosage">{{ medicine.dosage || 'N/A' }}</span>
+              </div>
+            </td>
+            <td>{{ medicine.company }}</td>
+            <td><code class="batch-code">{{ medicine.batch || '-' }}</code></td>
+            <td class="price-cell">₹{{ medicine.price | number:'1.2-2' }}</td>
+            <td>
+              <div class="stock-indicator">
+                <span class="stock-number">{{ medicine.stock }}</span>
+                <div class="stock-progress">
+                  <div class="progress-bar" [style.width.%]="medicine.stock > 100 ? 100 : medicine.stock" [class]="getStockStatus(medicine.stock)"></div>
+                </div>
+              </div>
+            </td>
+            <td class="date-cell">{{ medicine.expiryDate | date:'mediumDate' }}</td>
+            <td>
+              <span class="badge" [class]="'badge-' + getStockStatus(medicine.stock)">
+                {{ (getStockStatus(medicine.stock) | uppercase) | translate }}
+              </span>
+            </td>
+            <td>
+              <div class="action-cell">
+                <button class="action-icon edit" (click)="editMedicine(medicine)" title="Edit"><i class="ti ti-edit"></i></button>
+                <button class="action-icon delete" (click)="deleteMedicine(medicine.id)" title="Delete"><i class="ti ti-trash"></i></button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #noMedicines>
+        <div class="empty-state">
+          <div class="empty-icon"><i class="ti ti-database-off"></i></div>
+          <h3>{{ 'No records found' | translate }}</h3>
+          <p>{{ 'Try adjusting your search or add a new medicine to the inventory.' | translate }}</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</div>

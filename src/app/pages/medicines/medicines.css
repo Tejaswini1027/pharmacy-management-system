@@ -1,0 +1,141 @@
+/* Medicines Specific Styles */
+.medicines-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.m-stat-card {
+  background: var(--bg-card);
+  padding: 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.m-stat-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.m-stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.m-stat-card.warning { border-bottom: 3px solid var(--warning); }
+.m-stat-card.danger { border-bottom: 3px solid var(--danger); }
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-box i {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.7rem 1rem 0.7rem 2.5rem;
+  border-radius: 50px;
+  border: 1px solid var(--border);
+  background: var(--bg-app);
+  color: var(--text-main);
+}
+
+.filter-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.sort-select {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--text-main);
+}
+
+.med-identity {
+  display: flex;
+  flex-direction: column;
+}
+
+.med-dosage {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.price-cell {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.stock-indicator {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 100px;
+}
+
+.stock-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.stock-progress {
+  height: 6px;
+  background: var(--bg-app);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s;
+}
+
+.progress-bar.high { background: var(--success); }
+.progress-bar.medium { background: var(--info); }
+.progress-bar.low { background: var(--warning); }
+.progress-bar.critical { background: var(--danger); }
+
+.badge-high { background: #E8F5E9; color: #2E7D32; }
+.badge-medium { background: #E1F5FE; color: #0288D1; }
+.badge-low { background: #FFF3E0; color: #EF6C00; }
+.badge-critical { background: #FFEBEE; color: #C62828; }

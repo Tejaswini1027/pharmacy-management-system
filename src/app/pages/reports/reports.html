@@ -1,0 +1,78 @@
+<div class="page-container reports-page">
+  <header class="page-header">
+     <div class="header-left">
+       <h1>{{ 'Reports & Analytics' | translate }}</h1>
+       <p class="subtitle">{{ 'Comprehensive overview of pharmacy performance' | translate }}</p>
+     </div>
+     <div class="header-right">
+       <button class="btn btn-primary">
+         <i class="ti ti-download"></i> {{ 'Export Data' | translate }}
+       </button>
+     </div>
+  </header>
+
+  <div class="reports-grid">
+     <div class="report-card">
+       <div class="report-icon primary">
+         <i class="ti ti-pill"></i>
+       </div>
+       <div class="report-info">
+         <span class="report-label">{{ 'Total Medicines' | translate }}</span>
+         <h3 class="report-value">{{ totalMedicines }}</h3>
+       </div>
+     </div>
+
+     <div class="report-card">
+       <div class="report-icon info">
+         <i class="ti ti-users"></i>
+       </div>
+       <div class="report-info">
+         <span class="report-label">{{ 'Total Patients' | translate }}</span>
+         <h3 class="report-value">{{ totalCustomers }}</h3>
+       </div>
+     </div>
+
+     <div class="report-card">
+       <div class="report-icon success">
+         <i class="ti ti-currency-rupee"></i>
+       </div>
+       <div class="report-info">
+         <span class="report-label">{{ 'Total Sales' | translate }}</span>
+         <h3 class="report-value">₹{{ totalSales | number:'1.0-0' }}</h3>
+       </div>
+     </div>
+
+     <div class="report-card">
+       <div class="report-icon warning">
+         <i class="ti ti-trending-up"></i>
+       </div>
+       <div class="report-info">
+         <span class="report-label">{{ 'Total Profit' | translate }}</span>
+         <h3 class="report-value">₹{{ totalProfit | number:'1.0-0' }}</h3>
+       </div>
+     </div>
+  </div>
+
+  <div class="card summary-section">
+     <div class="card-header">
+       <h3><i class="ti ti-chart-dots"></i> {{ 'Business Performance Summary' | translate }}</h3>
+     </div>
+     <div class="summary-grid">
+       <div class="summary-item">
+         <div class="summary-label">{{ 'Average Sale Value' | translate }}</div>
+         <div class="summary-value">₹{{ (totalSales / (totalCustomers || 1) | number:'1.0-2') }}</div>
+         <div class="summary-footer">{{ 'Per registered patient' | translate }}</div>
+       </div>
+       <div class="summary-item">
+         <div class="summary-label">{{ 'Profit Margin' | translate }}</div>
+         <div class="summary-value">{{ ((totalProfit / (totalSales || 1)) * 100 | number:'1.0-1') }}%</div>
+         <div class="summary-footer">{{ 'Efficiency ratio' | translate }}</div>
+       </div>
+       <div class="summary-item">
+         <div class="summary-label">{{ 'Stock Value' | translate }}</div>
+         <div class="summary-value">₹{{ (totalSales * 0.4 | number:'1.0-0') }}</div>
+         <div class="summary-footer">{{ 'Estimated inventory' | translate }}</div>
+       </div>
+     </div>
+  </div>
+</div>
